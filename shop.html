@@ -2587,10 +2587,25 @@ function normalizeShopTeam(value, product){
         product && product.name
     ].filter(Boolean).join(" ").toLowerCase().replace(/[^a-z0-9]/g,"");
 
+    // First use an explicit team/collection value when it exists.
     if(raw.includes("ferrari")) return "ferrari";
     if(raw.includes("mclaren")) return "mclaren";
     if(raw.includes("mercedes")) return "mercedes";
     if(raw.includes("redbull")) return "redbull";
+
+    // Supabase product rows may only contain driver names in slug/name.
+    // Map MAINSTREAM's current driver tees to their correct racing teams.
+    const driver = [
+        product && product.slug,
+        product && product.name,
+        value
+    ].filter(Boolean).join(" ").toLowerCase().replace(/[^a-z0-9]/g,"");
+
+    if(/max|verstappen|03tee/.test(driver)) return "redbull";
+    if(/charles|leclerc|16tee|lewis|hamilton|44tee/.test(driver)) return "ferrari";
+    if(/lando|norris|01tee/.test(driver)) return "mclaren";
+    if(/kimi|antonelli|12tee/.test(driver)) return "mercedes";
+
     return "all";
 }
 
