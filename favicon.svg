@@ -1,9 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <image
-    href="mainstream-logo.png"
-    width="512"
-    height="512"
-    preserveAspectRatio="xMidYMid meet"
-    style="filter: brightness(0) saturate(100%) invert(82%) sepia(99%) saturate(1000%) hue-rotate(5deg) brightness(105%) contrast(105%);"
-  />
+  <circle cx="256" cy="256" r="248" fill="#ffdf00"/>
+  <g fill="#050505">
+    <path d="M64 211h26l36 50 36-50h26v90h-25v-53l-37 49-37-49v53H64z"/>
+    <path d="M198 301l43-90h27l43 90h-28l-8-19h-42l-8 19zm45-40h24l-12-29z"/>
+    <path d="M319 211h24v90h-24z"/>
+    <path d="M356 211h24v90h-24z"/>
+    <path d="M395 211h24v90h-24z"/>
+  </g>
+  <text x="256" y="365" text-anchor="middle" fill="#050505" font-family="Arial, Helvetica, sans-serif" font-size="36" font-weight="900" letter-spacing="2">MAINSTREAM</text>
 </svg>
